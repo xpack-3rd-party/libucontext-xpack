@@ -5,7 +5,7 @@
   "main": "",
   "scripts": {
     "npm-install": "npm install",
-    "npm-pack": "npm pack",
+    "npm-pack": "npm pack --dry-run",
     "postversion": "git push origin --all && git push origin --tags",
     "git-log": "git log --pretty='%cd * %h %s' --date=short"
   },

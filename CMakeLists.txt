@@ -1,7 +1,9 @@
 # -----------------------------------------------------------------------------
+# DO NOT EDIT! Automatically generated from template file:
+# xcdl-package.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
-# Copyright (c) 2023-2026 Liviu Ionescu. All rights reserved.
+# Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
 #
 # Permission to use, copy, modify, and/or distribute this software for any
 # purpose is hereby granted, under the terms of the MIT license.
@@ -11,79 +13,197 @@
 #
 # -----------------------------------------------------------------------------
 
-# This file is intended to be consumed by applications with:
+# This file is intended to be used by applications via:
 #
 # `add_subdirectory("xpacks/@xpack-3rd-party/libucontext")`
 #
-# The result is an interface library that can be added to the linker with:
+# This creates libraries that can be linked to a target with:
 #
-# `target_link_libraries(your-target PUBLIC xpack-3rd-party::libucontext)`
+# ~~~
+# target_link_libraries(your-target PUBLIC xpack-3rd-party::libucontext-x86)
+# target_link_libraries(your-target PUBLIC xpack-3rd-party::libucontext-arm64)
+# ~~~
 
 # -----------------------------------------------------------------------------
-## Preamble ##
 
-# https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required(VERSION 3.20)
+# To access the optional functions, include the
+# `cmake/micro-os-plus-build-helper.cmake` file from the
+# `@micro-os-plus/build-helper` package.
 
-project(xpack-3rd-party-libucontext
-  DESCRIPTION "The ucontext.h C API"
-)
-
-if(COMMAND xpack_get_package_name_and_version)
-  xpack_get_package_name_and_version("${CMAKE_CURRENT_SOURCE_DIR}/package.json")
-  message(VERBOSE "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}...")
-endif()
-
-# -----------------------------------------------------------------------------
-## The project library definitions ##
-
-add_library(xpack-3rd-party-libucontext-interface INTERFACE EXCLUDE_FROM_ALL)
-
-# -----------------------------------------------------------------------------
-# Target settings.
-
-# x86_64, aarch64, arm
-set(arch "${CMAKE_HOST_SYSTEM_PROCESSOR}")
-if ("${arch}" STREQUAL "arm64")
-  set(arch "aarch64")
+if (COMMAND xpack_get_package_name_and_version)
+  xpack_get_package_name_and_version (
+    "${CMAKE_CURRENT_SOURCE_DIR}/package.json"
+  )
+  message (
+    VERBOSE
+    "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
+  )
 endif ()
 
-target_include_directories(xpack-3rd-party-libucontext-interface INTERFACE
-  "include"
-  "arch/${arch}/include"
-  "arch/common"
+# -----------------------------------------------------------------------------
+
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR "xpack-3rd-party-libucontext requires CMake 3.20 or later;"
+                "found ${CMAKE_VERSION}"
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
+# Interface libraries are the main targets, which consumers (like embedded
+# applications) link against. It defines the public API and properties of the
+# library; sources are propagated to and compiled by each consumer.
+
+# Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
+# properties up to targets that link against it; PUBLIC does both.
+
+# -----------------------------------------------------------------------------
+
+# The ucontext.h C API.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
+add_library (
+  xpack-3rd-party-libucontext-x86-public-interface INTERFACE EXCLUDE_FROM_ALL
 )
 
-target_sources(xpack-3rd-party-libucontext-interface INTERFACE
-  "arch/${arch}/getcontext.S"
-  "arch/${arch}/makecontext.c"
-  "arch/${arch}/setcontext.S"
-  "arch/${arch}/swapcontext.S"
-  "arch/${arch}/trampoline.c"
-  "libucontext_posix.c"
+target_include_directories (
+  xpack-3rd-party-libucontext-x86-public-interface
+  INTERFACE "include" "arch/x86_64/include" "arch/common"
 )
 
-target_compile_definitions(xpack-3rd-party-libucontext-interface INTERFACE
-  "_XOPEN_SOURCE=700L"
+target_compile_definitions (
+  xpack-3rd-party-libucontext-x86-public-interface
+  INTERFACE "_XOPEN_SOURCE=700L"
 )
 
-target_compile_options(xpack-3rd-party-libucontext-interface INTERFACE
-  # None.
+# The private part.
+add_library (
+  xpack-3rd-party-libucontext-x86-private-interface INTERFACE EXCLUDE_FROM_ALL
 )
 
-target_link_libraries(xpack-3rd-party-libucontext-interface INTERFACE
-  # None.
+target_sources (
+  xpack-3rd-party-libucontext-x86-private-interface
+  INTERFACE "arch/x86_64/getcontext.S" "arch/x86_64/makecontext.c"
+            "arch/x86_64/setcontext.S" "arch/x86_64/swapcontext.S"
+            "arch/x86_64/trampoline.c" "libucontext_posix.c"
+)
+
+# The full interface library.
+add_library (
+  xpack-3rd-party-libucontext-x86-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  xpack-3rd-party-libucontext-x86-interface
+  INTERFACE xpack-3rd-party-libucontext-x86-public-interface
+            xpack-3rd-party-libucontext-x86-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists(xpack-3rd-party-libucontext-interface)
-endif()
+  xpack_display_target_lists (xpack-3rd-party-libucontext-x86-public-interface)
+  xpack_display_target_lists (xpack-3rd-party-libucontext-x86-private-interface)
+  xpack_display_target_lists (xpack-3rd-party-libucontext-x86-interface)
+endif ()
 
 # -----------------------------------------------------------------------------
-# Aliases.
+# Alias.
 
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library(xpack-3rd-party::libucontext ALIAS xpack-3rd-party-libucontext-interface)
-message(VERBOSE "> xpack-3rd-party::libucontext -> xpack-3rd-party-libucontext-interface")
+add_library (
+  xpack-3rd-party::libucontext-x86 ALIAS
+  xpack-3rd-party-libucontext-x86-interface
+)
+message (
+  VERBOSE
+  "> xpack-3rd-party::libucontext-x86 -> xpack-3rd-party-libucontext-x86-interface"
+)
+
+# -----------------------------------------------------------------------------
+
+# The ucontext.h C API.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
+add_library (
+  xpack-3rd-party-libucontext-arm64-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_include_directories (
+  xpack-3rd-party-libucontext-arm64-public-interface
+  INTERFACE "include" "arch/aarch64/include" "arch/common"
+)
+
+target_compile_definitions (
+  xpack-3rd-party-libucontext-arm64-public-interface
+  INTERFACE "_XOPEN_SOURCE=700L"
+)
+
+# The private part.
+add_library (
+  xpack-3rd-party-libucontext-arm64-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
+target_sources (
+  xpack-3rd-party-libucontext-arm64-private-interface
+  INTERFACE "arch/aarch64/getcontext.S" "arch/aarch64/makecontext.c"
+            "arch/aarch64/setcontext.S" "arch/aarch64/swapcontext.S"
+            "arch/aarch64/trampoline.c" "libucontext_posix.c"
+)
+
+# The full interface library.
+add_library (
+  xpack-3rd-party-libucontext-arm64-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+target_link_libraries (
+  xpack-3rd-party-libucontext-arm64-interface
+  INTERFACE xpack-3rd-party-libucontext-arm64-public-interface
+            xpack-3rd-party-libucontext-arm64-private-interface
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    xpack-3rd-party-libucontext-arm64-public-interface
+  )
+  xpack_display_target_lists (
+    xpack-3rd-party-libucontext-arm64-private-interface
+  )
+  xpack_display_target_lists (xpack-3rd-party-libucontext-arm64-interface)
+endif ()
+
+# -----------------------------------------------------------------------------
+# Alias.
+
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  xpack-3rd-party::libucontext-arm64 ALIAS
+  xpack-3rd-party-libucontext-arm64-interface
+)
+message (
+  VERBOSE
+  "> xpack-3rd-party::libucontext-arm64 -> xpack-3rd-party-libucontext-arm64-interface"
+)
 
 # -----------------------------------------------------------------------------

@@ -180,7 +180,7 @@ dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
 
-  xpack-3rd-party::libucontext
+  xpack-3rd-party::libucontext-x86
 )
 ```
 

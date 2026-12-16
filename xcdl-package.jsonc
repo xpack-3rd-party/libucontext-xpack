@@ -1,0 +1,52 @@
+{
+  "minimumXpmakeRequired": "0.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2022-2026 Liviu Ionescu",
+  "description": "The ucontext.h C API",
+  "cdlComponents": [
+    {
+      "id": "xpack-3rd-party.libucontext.x86",
+      "display": "ucontext",
+      "description": "The ucontext.h C API",
+      "publicIncludeFolders": [
+        "include",
+        "arch/x86_64/include",
+        "arch/common"
+      ],
+      "sourceFiles": [
+        "arch/x86_64/getcontext.S",
+        "arch/x86_64/makecontext.c",
+        "arch/x86_64/setcontext.S",
+        "arch/x86_64/swapcontext.S",
+        "arch/x86_64/trampoline.c",
+        "libucontext_posix.c"
+      ],
+      "publicDefines": [
+        "_XOPEN_SOURCE=700L"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "xpack-3rd-party.libucontext.arm64",
+      "display": "ucontext",
+      "description": "The ucontext.h C API",
+      "publicIncludeFolders": [
+        "include",
+        "arch/aarch64/include",
+        "arch/common"
+      ],
+      "sourceFiles": [
+        "arch/aarch64/getcontext.S",
+        "arch/aarch64/makecontext.c",
+        "arch/aarch64/setcontext.S",
+        "arch/aarch64/swapcontext.S",
+        "arch/aarch64/trampoline.c",
+        "libucontext_posix.c"
+      ],
+      "publicDefines": [
+        "_XOPEN_SOURCE=700L"
+      ],
+      "dependencies": []
+    }
+  ]
+}

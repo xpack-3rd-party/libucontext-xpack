@@ -44,7 +44,7 @@ endif ()
 
 if (CMAKE_VERSION VERSION_LESS 3.20)
   message (
-    FATAL_ERROR "xpack-3rd-party-libucontext requires CMake 3.20 or later;"
+    FATAL_ERROR "@xpack-3rd-party/libucontext requires CMake 3.20 or later;"
                 "found ${CMAKE_VERSION}"
   )
 endif ()

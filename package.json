@@ -2,12 +2,23 @@
   "name": "@xpack-3rd-party/libucontext",
   "version": "1.2.0-7",
   "description": "A source code library which provides the `ucontext.h` C API",
+  "keywords": [
+    "xpack"
+  ],
   "license": "MIT",
   "author": {
     "name": "Liviu Ionescu",
     "email": "ilg@livius.net",
     "url": "https://github.com/ilg-ul"
   },
+  "contributors": [
+    {
+      "name": "Ariadne Conill",
+      "email": "ariadne@dereferenced.org",
+      "url": "https://ariadne.space",
+      "git": "https://github.com/kaniini/libucontext.git"
+    }
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xpack-3rd-party/libucontext-xpack.git"

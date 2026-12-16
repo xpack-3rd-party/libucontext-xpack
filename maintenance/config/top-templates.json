@@ -1,0 +1,21 @@
+{
+  "descriptiveName": "The ucontext.h C API",
+  "permalinkName": "libucontext",
+  "preferredName": "The ucontext.h C API",
+  "clangFormatPatterns": [],
+  "githubActionsNodeVersions": [
+    "24"
+  ],
+  "githubActionsOses": [
+    "ubuntu-24.04",
+    "ubuntu-24.04-arm",
+    "macos-15-intel",
+    "macos-15",
+    "windows-2025"
+  ],
+  "githubActionsXpmVersions": [
+    "0.23.2"
+  ],
+  "skipCiTests": true,
+  "skipMeson": true
+}

@@ -1,5 +1,4 @@
 [![license](https://img.shields.io/github/license/xpack-3rd-party/libucontext-xpack)](https://github.com/xpack-3rd-party/libucontext-xpack/blob/xpack/LICENSE)
-[![CI on Push](https://github.com/xpack-3rd-party/libucontext-xpack/actions/workflows/CI.yml/badge.svg)](https://github.com/xpack-3rd-party/libucontext-xpack/actions/workflows/CI.yml)
 [![GitHub issues](https://img.shields.io/github/issues/xpack-3rd-party/libucontext-xpack.svg)](https://github.com/xpack-3rd-party/libucontext-xpack/issues/)
 [![GitHub pulls](https://img.shields.io/github/issues-pr/xpack-3rd-party/libucontext-xpack.svg)](https://github.com/xpack-3rd-party/libucontext-xpack/pulls)
 
@@ -59,7 +58,7 @@ Determine the upstream version (like `1.2.0`)
 
 - <https://github.com/kaniini/libucontext>
 
-Update the`package.json` file; add an extra digit in the
+Update the `package.json` file; add an extra digit in the
 pre-release field, and initially also add `.pre`,
 for example `1.2.0-8.pre`.
 
@@ -71,6 +70,13 @@ Check GitHub issues and pull requests:
 
 and fix them; assign them to a milestone (like `1.2.0-8`).
 
+### Regenerate `CMakeLists.txt`
+
+The top `CMakeLists.txt` and `meson.build` are generated from
+`xcdl-package.jsonc`; do not edit them. After changing the sources, the
+include folders, or the definitions, run `xpm run xcdl-export` and
+commit the changes.
+
 ### Update `README-MAINTAINER.md`
 
 Update the `README-MAINTAINER.md` file to reflect the changes
@@ -81,9 +87,8 @@ related to the new version.
 - run `npm run update-changelog`, which adds to `CHANGELOG-XPACK.md`
   the commits more recent than the latest one already listed, as
   `- <hash> <subject>` items, under a `## <date>` heading
-- open the `CHANGELOG-XPACK.md` file
-- check if all previous fixed issues are in
-- add a new entry like _\* v1.2.0-8_
+- open the `CHANGELOG-XPACK.md` file, and check if all previous fixed
+  issues are in; edit the items if needed
 - commit with a message like _prepare v1.2.0-8_
 
 ### Push changes
@@ -94,13 +99,14 @@ related to the new version.
 
 - select the `xpack-development` branch
 - commit all changes
-- `npm pack` and check the content of the archive, which should list
-  only `package.json`, `README.md`, `LICENSE`, `CHANGELOG-XPACK.md`,
-  the `doxygen-awesome-*.js` and `doxygen-custom/*` files;
-  possibly adjust `.npmignore`
+- run `npm run npm-pack` and check the listed content, which should
+  include only `package.json`, `README.md`, `LICENSE`,
+  `CHANGELOG-XPACK.md`, `CMakeLists.txt`, `meson.build`,
+  `xcdl-package.jsonc`, the upstream files, and the `arch/`, `doc/`, and
+  `include/` folders; if other files are listed, adjust `.npmignore`
 - `npm version 1.2.0-8`
-- push the `xpack-development` branch to GitHub
-- the `postversion` npm script should also update tags via `git push origin --tags`
+- the `postversion` npm script should push the branches and the tags
+  to GitHub
 
 ### Update the repo
 

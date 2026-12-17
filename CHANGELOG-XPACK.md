@@ -8,6 +8,8 @@ and close existing issues and pull requests.
 
 ## 2026-12-17
 
+- 8939b51 update the maintainer notes
+- 2a2093e keep the change log in CHANGELOG-XPACK.md
 - 39aa609 align the description and the maintainer notes
 - ff3a585 top-templates.json: set the permalink name
 - 27c9305 regenerate top commons

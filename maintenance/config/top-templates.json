@@ -1,6 +1,6 @@
 {
   "descriptiveName": "The ucontext.h C API",
-  "permalinkName": "libucontext",
+  "permalinkName": "libucontext-xpack",
   "preferredName": "The ucontext.h C API",
   "clangFormatPatterns": [],
   "githubActionsNodeVersions": [

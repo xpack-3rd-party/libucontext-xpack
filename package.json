@@ -1,6 +1,6 @@
 {
   "name": "@xpack-3rd-party/libucontext",
-  "version": "1.2.0-8.pre",
+  "version": "1.2.0-8",
   "description": "A source code library with an implementation of the `ucontext.h` C API",
   "keywords": [
     "xpack"
